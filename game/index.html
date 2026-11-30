@@ -2,9 +2,9 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite App</title>
+    <title>Shylesh's room · the old portfolio</title>
   </head>
   <body>
     <style>
@@ -63,6 +63,19 @@
         margin-top: 1rem;
       }
 
+      .back{
+        position: absolute;
+        right: 4%;
+        top: 1vh;
+        z-index: 5;
+        color: rgb(238,238,238);
+        font-family: monogram, monospace;
+        text-decoration: none;
+        border: 2px solid rgb(238,238,238);
+        border-radius: 3px;
+        padding: 0 0.6rem;
+      }
+
       .note{
         position: absolute;
         left: 5%;
@@ -77,6 +90,7 @@
     <div id="app">
       <div id="ui">
         <p class="note">Tap/Click around to move</p>
+        <a class="back" href="../">&larr; new portfolio</a>
         <div id="textbox-container" style="display: none;">
           <div id="textbox">
             <p id="dialogue" class="ui-text"></p>

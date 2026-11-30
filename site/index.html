@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shylesh V R · Backend engineer</title>
+  <meta name="description" content="Shylesh V R, backend engineer in Chennai. Distributed payment systems in Java and Spring Boot, and the AI agents that keep them healthy." />
+  <meta name="theme-color" content="#F5F8FD" />
+  <meta property="og:title" content="Shylesh V R · Backend engineer" />
+  <meta property="og:description" content="Distributed payment systems, and the AI agents that keep them healthy. Come break my system." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://shyleshvr.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script>
+    try { var t = localStorage.getItem('svr-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <canvas id="glow" aria-hidden="true"></canvas>
+  <div id="crosshair" aria-hidden="true"><i class="ch-h"></i><i class="ch-v"></i><span class="ch-xy"></span></div>
+
+  <header class="top">
+    <a class="mark" href="#" aria-label="Shylesh V R, home">SVR</a>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#playground">Playground</a>
+      <a href="#contact">Contact</a>
+      <button class="theme" id="theme" type="button" aria-label="Switch between drafting paper and blueprint">
+        <span class="theme-ico" aria-hidden="true"></span><span class="theme-txt">Blueprint</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="bento">
+
+    <!-- Hero -->
+    <section class="tile hero t-hero" aria-labelledby="name">
+      <div class="walker" id="walker" role="button" tabindex="0" aria-label="A small character from my old game portfolio. Activate to say hello."></div>
+      <a class="bubble" id="bubble" href="game/">psst… my old site is a game. <b>play it →</b></a>
+      <div class="label"><span>sheet 01 / about</span><span class="clock" id="clock">Chennai</span></div>
+      <h1 id="name">Shylesh V R</h1>
+      <p class="lede">Backend engineer. I build distributed payment systems in Java and Spring Boot, and the AI agents that keep them healthy.</p>
+      <p class="sub">Open to backend and AI engineering roles.</p>
+      <div class="actions">
+        <a class="btn primary" href="resume/" target="_blank" rel="noopener">Resume ↗</a>
+        <a class="btn" href="mailto:shyleshvr13012004@gmail.com">Email me</a>
+        <a class="btn ghost" href="#playground">Break my system ↓</a>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <div class="tile stat t-s1"><b class="num" data-to="9">9</b><span>Spring Boot microservices in PayFlow</span></div>
+    <div class="tile stat t-s2"><b class="num" data-to="200" data-suffix="/s">200/s</b><span>payments, load tested against SLOs</span></div>
+    <div class="tile stat t-s3"><b class="num" data-to="463">463</b><span>automated tests, Testcontainers</span></div>
+    <div class="tile stat t-s4"><b class="num" data-to="16">16</b><span>alerts my agent investigates end to end</span></div>
+
+    <!-- Playground -->
+    <section class="tile play t-play" id="playground" aria-labelledby="play-title">
+      <div class="label"><span>sheet 02 / playground</span><span>simulated in your browser</span></div>
+      <div class="play-grid">
+        <div class="play-sys">
+          <h2 id="play-title">Break my system</h2>
+          <p class="hint">Send payments through PayFlow, then switch on chaos. Payments may fail, but no money gets lost.</p>
+          <svg class="diagram" id="diagram" viewBox="0 0 512 250" role="img" aria-label="PayFlow: merchant, gateway, payment service, card processor, Kafka, ledger, and the incident agent watching.">
+            <path class="edge" id="e-mg" d="M92 130 H116" />
+            <path class="edge" id="e-gp" d="M212 130 H236" />
+            <path class="edge" id="e-pr" d="M340 122 H364 V56 H392" />
+            <path class="edge" id="e-pk" d="M288 146 V198" />
+            <path class="edge" id="e-kl" d="M340 214 H392" />
+            <path class="edge watch" id="e-ap" d="M392 130 H340" />
+            <g class="node" id="n-m"><rect x="8" y="114" width="84" height="32" rx="5" /><text x="50" y="134">merchant</text></g>
+            <g class="node" id="n-g"><rect x="116" y="114" width="96" height="32" rx="5" /><text x="164" y="134">gateway</text></g>
+            <g class="node" id="n-p"><rect x="236" y="114" width="104" height="32" rx="5" /><text x="288" y="134">payment</text></g>
+            <g class="node" id="n-r"><rect x="392" y="40" width="112" height="32" rx="5" /><text x="448" y="60">processor</text></g>
+            <g class="node" id="n-k"><rect x="236" y="198" width="104" height="32" rx="5" /><text x="288" y="218">kafka</text></g>
+            <g class="node" id="n-l"><rect x="392" y="198" width="112" height="32" rx="5" /><text x="448" y="218">ledger</text></g>
+            <g class="node agent" id="n-a"><rect x="392" y="114" width="112" height="32" rx="5" /><text x="448" y="134">incident agent</text></g>
+            <g id="packets"></g>
+          </svg>
+          <div class="controls">
+            <button class="btn primary" id="pay" type="button">Pay ₹499</button>
+            <button class="btn" id="burst" type="button">Send 5</button>
+            <button class="btn chaos" id="chaos" type="button" aria-pressed="false">Chaos: off</button>
+          </div>
+          <p class="status" id="status" aria-live="polite">Ready. Every hop is idempotent.</p>
+          <dl class="ledger">
+            <div><dt>succeeded</dt><dd id="c-ok">0</dd></div>
+            <div><dt>compensated</dt><dd id="c-comp">0</dd></div>
+            <div><dt>parked</dt><dd id="c-park">0</dd></div>
+            <div><dt>money lost</dt><dd class="safe">₹0</dd></div>
+          </dl>
+        </div>
+
+        <div class="play-agent">
+          <div class="term">
+            <div class="term-bar"><span>payflow-incident-agent</span><span class="pill" id="agent-state">idle</span></div>
+            <div class="term-body" id="agent-log" aria-live="polite">
+              <p class="dim">Waiting for an alert from Alertmanager.</p>
+              <p class="dim">Switch on chaos and send a few payments. If a capture gets no answer, the saga parks and <b>SagaRequiresAttention</b> fires.</p>
+            </div>
+            <div class="term-actions" id="agent-actions" hidden>
+              <button class="btn primary" id="approve" type="button">Approve retry</button>
+              <button class="btn" id="reject" type="button">Reject</button>
+            </div>
+          </div>
+          <p class="fine">A replay of how the real agent works: read-only MCP tools, a runbook per alert, and a human approving every action. The real one runs gpt-oss-20b on my own GPU.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <article class="tile project t-payflow" id="projects">
+      <div class="label"><span>01 / flagship</span><span>Jul–Oct 2026</span></div>
+      <h2>PayFlow</h2>
+      <p>A card-payments backend built as nine Spring Boot microservices on Kubernetes. Payments, refunds and payouts run as orchestrated sagas with compensation, booked in a double-entry ledger, and reconciled three ways every night.</p>
+      <ul class="facts">
+        <li>Transactional outbox and idempotency keys on every hop</li>
+        <li>Load tested: 100 → 200 payments/s, p95 2.7 s → 0.53 s</li>
+        <li>Reconciles 2.75 million payments in 31 minutes on a 110 MB heap</li>
+      </ul>
+      <div class="chips"><span>Java</span><span>Spring Boot</span><span>Kafka</span><span>Postgres</span><span>Redis</span><span>Kubernetes</span><span>k6</span></div>
+      <a class="more" href="https://github.com/ShyleshVR/Payments-Engine" target="_blank" rel="noopener">View on GitHub ↗</a>
+    </article>
+
+    <article class="tile project t-agent">
+      <div class="label"><span>02 / ai · mcp</span><span>Oct 2026</span></div>
+      <h2>PayFlow Incident Agent</h2>
+      <p>An on-call agent for PayFlow. When an alert fires, it investigates the way an engineer would: checks services, logs, metrics and stuck payments through an MCP server, backs its diagnosis with quotes, and proposes the runbook's next step. A person approves before it acts.</p>
+      <ul class="facts">
+        <li>Runbooks for all 16 alerts, from circuit breakers to reconciliation</li>
+        <li>Graded by code on recorded incidents, including planted prompt injections</li>
+        <li>Runs locally on llama.cpp; nothing leaves the machine</li>
+      </ul>
+      <div class="chips"><span>Python</span><span>MCP</span><span>LangGraph</span><span>llama.cpp</span><span>Prometheus</span></div>
+      <a class="more" href="https://github.com/ShyleshVR/payflow-incident-agent" target="_blank" rel="noopener">View on GitHub ↗</a>
+    </article>
+
+    <article class="tile project t-url">
+      <div class="label"><span>03 / caching</span></div>
+      <h3>Scalable URL shortener</h3>
+      <p>Base62 short links with Redis cache-aside redirects. Clicks are counted with atomic Redis counters and flushed to MySQL every minute, so a redirect never waits on a database write.</p>
+      <div class="chips"><span>Spring Boot</span><span>Redis</span><span>MySQL</span></div>
+      <a class="more" href="https://github.com/ShyleshVR/scalable-url-shortener" target="_blank" rel="noopener">View on GitHub ↗</a>
+    </article>
+
+    <!-- Stack -->
+    <section class="tile t-stack" aria-labelledby="stack-title">
+      <div class="label"><span id="stack-title">toolbox</span></div>
+      <div class="stack">
+        <div><h4>Languages</h4><p>Java · Python · JavaScript · TypeScript · C · C++</p></div>
+        <div><h4>Backend</h4><p>Spring Boot · Spring Cloud · REST · Kafka · JPA</p></div>
+        <div><h4>Data</h4><p>Postgres · Oracle · MySQL · MongoDB · Redis</p></div>
+        <div><h4>Infra</h4><p>Kubernetes · Docker · AWS · Prometheus · Grafana</p></div>
+        <div><h4>AI</h4><p>MCP · LangGraph · llama.cpp · RAG</p></div>
+      </div>
+    </section>
+
+    <!-- Work -->
+    <section class="tile t-work" aria-labelledby="work-title">
+      <div class="label"><span>work</span><span>Aug 2025 – now</span></div>
+      <h3 id="work-title">Software engineer</h3>
+      <p class="org">A global bank · Chennai</p>
+      <p>Java Spring Boot microservices. I lead a team of five contractors on the microservices workstream.</p>
+    </section>
+
+    <!-- Learning -->
+    <section class="tile t-learn" aria-labelledby="learn-title">
+      <div class="label"><span>now learning</span><span class="blink" aria-hidden="true">●</span></div>
+      <h3 id="learn-title">Multi-agent RAG with LangGraph</h3>
+      <p>Also doing IITM Pravartak's Advanced Certificate in Applied AI and Deep Learning (2026–27).</p>
+    </section>
+
+    <!-- Education -->
+    <section class="tile t-edu" aria-labelledby="edu-title">
+      <div class="label"><span>education</span><span>2021 – 2025</span></div>
+      <h3 id="edu-title">B.Tech, Information Technology</h3>
+      <p>Anna University, MIT Campus, Chennai</p>
+    </section>
+
+    <!-- Contact -->
+    <section class="tile contact t-contact" id="contact" aria-labelledby="contact-title">
+      <div class="label"><span>sheet 03 / contact</span></div>
+      <h2 id="contact-title">Let's build something that doesn't lose money.</h2>
+      <div class="links">
+        <a href="mailto:shyleshvr13012004@gmail.com"><span>Email</span><small>shyleshvr13012004@gmail.com</small></a>
+        <a href="https://www.linkedin.com/in/shyleshvr" target="_blank" rel="noopener"><span>LinkedIn</span><small>in/shyleshvr</small></a>
+        <a href="https://leetcode.com/u/ShyleshVR/" target="_blank" rel="noopener"><span>LeetCode</span><small>u/ShyleshVR</small></a>
+        <a href="resume/" target="_blank" rel="noopener"><span>Resume</span><small>always the latest PDF</small></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>© 2026 Shylesh V R · drawn on a 20 px grid</span>
+    <a href="game/">The old site is a game → /game</a>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
