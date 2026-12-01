@@ -133,8 +133,18 @@
      tilts toward the pointer and swings when you scroll.
      ====================================================================== */
   var space = $("#space"), stage = $("#stage"), tiles = $$(".hang");
+  // On phones the 3D is much shallower, so near tiles never grow past the screen edges.
+  var phone = window.matchMedia("(max-width: 640px)");
+  var tune = {};
+  function retune() {
+    tune = phone.matches
+      ? { depth: 0.2, float: 4, lift: 0, baseX: 4, baseY: 0, swayY: 1.5, swing: 5, wobble: 0.4 }
+      : { depth: 0.85, float: 16, lift: 70, baseX: 6, baseY: -4, swayY: 6, swing: 10, wobble: 1 };
+  }
+  retune();
+  if (phone.addEventListener) phone.addEventListener("change", retune);
   var st = tiles.map(function (el, i) {
-    var s = { el: el, depth: +(el.dataset.depth || 60) * 0.85, ph: i * 1.7, hover: 0, hoverT: 0, enter: reduced ? 1 : 0 };
+    var s = { el: el, depth: +(el.dataset.depth || 60), ph: i * 1.7, hover: 0, hoverT: 0, enter: reduced ? 1 : 0 };
     el.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") s.hoverT = 1; });
     el.addEventListener("pointerleave", function () { s.hoverT = 0; });
     el.addEventListener("focus", function () { s.hoverT = 1; });
@@ -153,10 +163,10 @@
 
     // scroll swing: the tiles lag behind the scroll like things on wires
     var v = scrollY - lastY; lastY = scrollY;
-    swing += (clamp(v * 0.35, -10, 10) - swing) * 0.1;
+    swing += (clamp(v * 0.35, -tune.swing, tune.swing) - swing) * 0.1;
 
-    var tRY = -4 + (finePointer ? ptx * 22 : Math.sin(t * 0.45) * 6);
-    var tRX = 6 - (finePointer ? pty * 15 : 0) + swing;
+    var tRY = tune.baseY + (finePointer ? ptx * 22 : Math.sin(t * 0.45) * tune.swayY);
+    var tRX = tune.baseX - (finePointer ? pty * 15 : 0) + swing;
     rx += (tRX - rx) * 0.07; ry += (tRY - ry) * 0.07;
     stage.style.transform = "rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg)";
     space.style.perspectiveOrigin = "50% " + Math.round(scrollY + innerHeight / 2 - spaceTop) + "px";
@@ -166,8 +176,8 @@
       if (s.enter < 1) s.enter = clamp((t - 0.15 - i * 0.07) / 0.9, 0, 1);
       s.hover += (s.hoverT - s.hover) * 0.12;
       var ent = easeOutBack(s.enter);
-      var z = -900 + (s.depth + Math.sin(t * 0.9 + s.ph) * 16 + s.hover * 70 + 900) * ent;
-      var wob = 1 - s.hover;
+      var z = -900 + (s.depth * tune.depth + Math.sin(t * 0.9 + s.ph) * tune.float + s.hover * tune.lift + 900) * ent;
+      var wob = (1 - s.hover) * tune.wobble;
       var rzz = Math.sin(t * 0.6 + s.ph) * 0.9 * wob;
       var rxx = Math.cos(t * 0.7 + s.ph) * 2.2 * wob;
       s.el.style.transform = "translateZ(" + z.toFixed(1) + "px) rotateX(" + rxx.toFixed(2) + "deg) rotateZ(" + rzz.toFixed(2) + "deg)";
