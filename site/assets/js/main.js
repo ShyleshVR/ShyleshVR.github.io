@@ -1,4 +1,5 @@
-/* Shylesh V R — portfolio interactions. Plain JS, no dependencies. */
+/* Shylesh V R — hanging bento, zoom-to-page, exploded view and small delights.
+   Plain JS, no dependencies. The playground simulation lives in sim.js. */
 (function () {
   "use strict";
 
@@ -7,23 +8,29 @@
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var finePointer = window.matchMedia("(pointer: fine)").matches;
   var root = document.documentElement;
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
 
-  /* ---------- Theme: drafting paper / blueprint ---------- */
+  console.log(
+    "%c SVR %c Hello, fellow engineer. Hand-written HTML, CSS and JS, no framework.\n" +
+    "Source: https://github.com/ShyleshVR/ShyleshVR.github.io · say hi: shyleshvr13012004@gmail.com",
+    "background:#8EC5FF;color:#062048;font-weight:bold;border-radius:3px;padding:2px 4px",
+    "color:#2450A6"
+  );
+
+  /* ---------- Theme: blueprint (default) / drafting paper ---------- */
   var themeBtn = $("#theme");
-  function themeName() { return root.dataset.theme === "blueprint" ? "blueprint" : "paper"; }
-  function syncThemeBtn() {
-    var bp = themeName() === "blueprint";
-    $(".theme-txt", themeBtn).textContent = bp ? "Paper" : "Blueprint";
+  function isBlueprint() { return root.dataset.theme === "blueprint"; }
+  function syncTheme() {
+    $(".theme-txt", themeBtn).textContent = isBlueprint() ? "Paper" : "Blueprint";
     var meta = $('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", bp ? "#0B2A5B" : "#F5F8FD");
+    if (meta) meta.setAttribute("content", isBlueprint() ? "#0A2654" : "#F5F8FD");
   }
   themeBtn.addEventListener("click", function () {
-    var next = themeName() === "blueprint" ? "paper" : "blueprint";
-    root.dataset.theme = next;
-    try { localStorage.setItem("svr-theme", next); } catch (e) {}
-    syncThemeBtn();
+    root.dataset.theme = isBlueprint() ? "paper" : "blueprint";
+    try { localStorage.setItem("svr-theme", root.dataset.theme); } catch (e) {}
+    syncTheme();
   });
-  syncThemeBtn();
+  syncTheme();
 
   /* ---------- Chennai clock ---------- */
   var clock = $("#clock");
@@ -36,8 +43,7 @@
   }
   tick(); setInterval(tick, 20000);
 
-  /* ---------- Reveal on scroll + counters ---------- */
-  var tiles = $$(".tile");
+  /* ---------- Counters ---------- */
   function countUp(el) {
     var to = +el.dataset.to, suffix = el.dataset.suffix || "";
     if (reduced) { el.textContent = to + suffix; return; }
@@ -49,29 +55,27 @@
     })(start);
   }
   if ("IntersectionObserver" in window && !reduced) {
-    tiles.forEach(function (t) { t.classList.add("reveal"); });
-    var io = new IntersectionObserver(function (entries) {
+    var cio = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
-        var t = en.target, delay = (tiles.indexOf(t) % 4) * 70;
-        setTimeout(function () { t.classList.add("in"); }, delay);
-        var n = $(".num", t);
-        if (n) { n.textContent = "0" + (n.dataset.suffix || ""); setTimeout(function () { countUp(n); }, delay + 150); }
-        io.unobserve(t);
+        var n = en.target;
+        n.textContent = "0" + (n.dataset.suffix || "");
+        setTimeout(function () { countUp(n); }, 500);
+        cio.unobserve(n);
       });
-    }, { threshold: 0.15 });
-    tiles.forEach(function (t) { io.observe(t); });
+    }, { threshold: 0.4 });
+    $$(".num").forEach(function (n) { cio.observe(n); });
   }
 
-  /* ---------- Grid glow: cells light up under the pointer ---------- */
-  var glow = $("#glow"), gx = glow.getContext("2d"), cells = new Map(), glowing = false, dpr = 1;
+  /* ---------- Grid glow ---------- */
+  var glow = $("#glow"), gx = glow.getContext("2d"), cells = new Map(), glowing = false;
   function sizeGlow() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
     glow.width = innerWidth * dpr; glow.height = innerHeight * dpr;
     gx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   sizeGlow(); addEventListener("resize", sizeGlow);
-  function glowColor() { return getComputedStyle(root).getPropertyValue("--glow").trim() || "36, 80, 166"; }
+  function glowColor() { return getComputedStyle(root).getPropertyValue("--glow").trim() || "142, 197, 255"; }
   var gc = glowColor();
   new MutationObserver(function () { gc = glowColor(); }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
   function lightAt(x, y) {
@@ -107,39 +111,258 @@
     ch.classList.add("on");
   }
 
+  /* ---------- Pointer state shared by glow, crosshair and the hanging stage ---------- */
+  var ptx = 0, pty = 0;
   if (!reduced) {
     addEventListener("pointermove", function (e) {
       lightAt(e.clientX, e.clientY);
-      if (e.pointerType === "mouse" || e.pointerType === "pen") moveCross(e.clientX, e.clientY);
-      else { moveCross(e.clientX, e.clientY); clearTimeout(chTimer); chTimer = setTimeout(function () { ch.classList.remove("on"); }, 700); }
+      moveCross(e.clientX, e.clientY);
+      if (e.pointerType !== "mouse") { clearTimeout(chTimer); chTimer = setTimeout(function () { ch.classList.remove("on"); }, 700); }
+      if (e.pointerType === "mouse") { ptx = e.clientX / innerWidth - 0.5; pty = e.clientY / innerHeight - 0.5; }
     }, { passive: true });
     addEventListener("pointerdown", function (e) {
       lightAt(e.clientX, e.clientY);
-      if (e.pointerType === "touch") { moveCross(e.clientX, e.clientY); clearTimeout(chTimer); chTimer = setTimeout(function () { ch.classList.remove("on"); }, 900); }
+      if (e.pointerType !== "mouse") { moveCross(e.clientX, e.clientY); clearTimeout(chTimer); chTimer = setTimeout(function () { ch.classList.remove("on"); }, 900); }
     }, { passive: true });
-    document.addEventListener("mouseleave", function () { ch.classList.remove("on"); });
+    document.addEventListener("mouseleave", function () { ch.classList.remove("on"); ptx = pty = 0; });
     addEventListener("blur", function () { ch.classList.remove("on"); });
   }
 
-  /* ---------- Tilt tiles toward the pointer ---------- */
-  if (!reduced) {
-    tiles.forEach(function (t) {
-      var max = t.classList.contains("play") ? 1.2 : Math.max(2, Math.min(7, 2000 / t.offsetWidth));
-      function tilt(e) {
-        var r = t.getBoundingClientRect();
-        var px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
-        t.style.transform = "perspective(900px) rotateX(" + (-py * max).toFixed(2) + "deg) rotateY(" + (px * max).toFixed(2) + "deg)";
-      }
-      function reset() { t.style.transform = ""; }
-      t.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") tilt(e); });
-      t.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") tilt(e); });
-      t.addEventListener("pointerleave", reset);
-      t.addEventListener("pointerup", function (e) { if (e.pointerType !== "mouse") setTimeout(reset, 250); });
-      t.addEventListener("pointercancel", reset);
-    });
+  /* ======================================================================
+     The hanging bento: tiles float at different depths, the whole stage
+     tilts toward the pointer and swings when you scroll.
+     ====================================================================== */
+  var space = $("#space"), stage = $("#stage"), tiles = $$(".hang");
+  var st = tiles.map(function (el, i) {
+    var s = { el: el, depth: +(el.dataset.depth || 60) * 0.85, ph: i * 1.7, hover: 0, hoverT: 0, enter: reduced ? 1 : 0 };
+    el.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") s.hoverT = 1; });
+    el.addEventListener("pointerleave", function () { s.hoverT = 0; });
+    el.addEventListener("focus", function () { s.hoverT = 1; });
+    el.addEventListener("blur", function () { s.hoverT = 0; });
+    return s;
+  });
+  var rx = 6, ry = -4, swing = 0, lastY = scrollY, spaceTop = 0, paused = false, t0 = performance.now();
+  function measure() { spaceTop = space.getBoundingClientRect().top + scrollY; }
+  measure(); addEventListener("resize", measure); addEventListener("load", measure);
+  function easeOutBack(x) { var c1 = 1.4, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (paused || document.hidden || reduced) return;
+    var t = (now - t0) / 1000;
+
+    // scroll swing: the tiles lag behind the scroll like things on wires
+    var v = scrollY - lastY; lastY = scrollY;
+    swing += (clamp(v * 0.35, -10, 10) - swing) * 0.1;
+
+    var tRY = -4 + (finePointer ? ptx * 22 : Math.sin(t * 0.45) * 6);
+    var tRX = 6 - (finePointer ? pty * 15 : 0) + swing;
+    rx += (tRX - rx) * 0.07; ry += (tRY - ry) * 0.07;
+    stage.style.transform = "rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg)";
+    space.style.perspectiveOrigin = "50% " + Math.round(scrollY + innerHeight / 2 - spaceTop) + "px";
+
+    for (var i = 0; i < st.length; i++) {
+      var s = st[i];
+      if (s.enter < 1) s.enter = clamp((t - 0.15 - i * 0.07) / 0.9, 0, 1);
+      s.hover += (s.hoverT - s.hover) * 0.12;
+      var ent = easeOutBack(s.enter);
+      var z = -900 + (s.depth + Math.sin(t * 0.9 + s.ph) * 16 + s.hover * 70 + 900) * ent;
+      var wob = 1 - s.hover;
+      var rzz = Math.sin(t * 0.6 + s.ph) * 0.9 * wob;
+      var rxx = Math.cos(t * 0.7 + s.ph) * 2.2 * wob;
+      s.el.style.transform = "translateZ(" + z.toFixed(1) + "px) rotateX(" + rxx.toFixed(2) + "deg) rotateZ(" + rzz.toFixed(2) + "deg)";
+      s.el.style.opacity = s.enter < 1 ? Math.min(1, s.enter * 1.6).toFixed(2) : "";
+      s.el.style.setProperty("--lift", Math.max(10, z).toFixed(0));
+    }
+  }
+  requestAnimationFrame(frame);
+
+  /* ======================================================================
+     Zoom a tile into a near-full page, and back.
+     ====================================================================== */
+  var sheet = $("#sheet"), scroller = $("#sheet-scroll"), crumb = $("#crumb"), backBtn = $("#back");
+  var current = null, fromTile = null, pushed = false, busy = false;
+  var DUR = reduced ? 0 : 560;
+
+  function targetRect() {
+    var vw = document.documentElement.clientWidth, vh = window.visualViewport ? visualViewport.height : innerHeight;
+    var m = vw < 640 ? 8 : 18, w = Math.min(vw - 2 * m, 1160);
+    return { l: (vw - w) / 2, t: m, w: w, h: vh - 2 * m };
+  }
+  function place(r, radius) {
+    sheet.style.left = r.l + "px"; sheet.style.top = r.t + "px";
+    sheet.style.width = r.w + "px"; sheet.style.height = r.h + "px";
+    if (radius != null) sheet.style.borderRadius = radius + "px";
+  }
+  function rectOf(el) {
+    var r = el.getBoundingClientRect();
+    if (r.width < 2 || r.bottom < 0 || r.top > innerHeight) {
+      return { l: innerWidth / 2 - 40, t: innerHeight / 2 - 30, w: 80, h: 60 };
+    }
+    return { l: r.left, t: r.top, w: r.width, h: r.height };
+  }
+  function showPage(name, anchor) {
+    $$(".page", sheet).forEach(function (p) { p.hidden = p.id !== "page-" + name; });
+    var page = $("#page-" + name);
+    crumb.textContent = page.dataset.crumb || name;
+    scroller.scrollTop = 0;
+    current = name;
+    if (name === "payflow") exploded.update();
+    if (anchor) {
+      var a = $("#" + anchor);
+      if (a) setTimeout(function () { scroller.scrollTo({ top: a.offsetTop - 30, behavior: reduced ? "auto" : "smooth" }); }, DUR + 80);
+    }
   }
 
-  /* ---------- The character from the old game walks along the hero ---------- */
+  function open(name, tile, anchor, viaHistory) {
+    if (!$("#page-" + name) || busy) return;
+    if (current) { // already on a page: switch in place
+      showPage(name, anchor);
+      if (!viaHistory) { history.pushState({ page: name }, "", "#" + name); pushed = true; }
+      return;
+    }
+    busy = true;
+    fromTile = tile || $('.hang[data-open="' + name + '"]');
+    var from = fromTile ? rectOf(fromTile) : targetRect();
+    showPage(name, anchor);
+    sheet.hidden = false;
+    scroller.scrollTop = 0;
+    sheet.classList.remove("anim", "ready");
+    place(from, 16);
+    void sheet.offsetWidth;
+    sheet.classList.add("anim");
+    place(targetRect(), 18);
+    paused = true;
+    space.classList.add("away");
+    if (fromTile) fromTile.classList.add("picked");
+    document.body.classList.add("locked");
+    space.setAttribute("aria-hidden", "true");
+    if (!viaHistory) { history.pushState({ page: name }, "", "#" + name); pushed = true; }
+    setTimeout(function () {
+      sheet.classList.add("ready");
+      sheet.classList.remove("anim");
+      backBtn.focus({ preventScroll: true });
+      busy = false;
+      if (name === "payflow") exploded.update();
+    }, DUR * 0.7);
+  }
+
+  function close() {
+    if (!current || busy) return;
+    busy = true;
+    sheet.classList.remove("ready");
+    space.classList.remove("away");
+    var tile = fromTile;
+    setTimeout(function () {
+      sheet.classList.add("anim");
+      place(tile ? rectOf(tile) : targetRect(), 16);
+      setTimeout(function () {
+        sheet.hidden = true;
+        sheet.classList.remove("anim");
+        space.removeAttribute("aria-hidden");
+        if (tile) { tile.classList.remove("picked"); tile.focus({ preventScroll: true }); }
+        document.body.classList.remove("locked");
+        current = null; fromTile = null; paused = false; busy = false;
+      }, DUR);
+    }, reduced ? 0 : 140);
+  }
+
+  function requestClose() {
+    if (pushed) history.back();           // popstate does the closing
+    else { history.replaceState(null, "", location.pathname + location.search); close(); }
+  }
+
+  addEventListener("popstate", function () {
+    var name = location.hash.slice(1);
+    if (name && $("#page-" + name)) { if (current !== name) open(name, null, null, true); }
+    else { pushed = false; close(); }
+  });
+
+  // Tiles: click or Enter/Space opens; links and the little character inside keep working
+  tiles.forEach(function (el) {
+    el.addEventListener("click", function (e) {
+      if (e.target.closest("a, .walker, .bubble, button")) return;
+      open(el.dataset.open, el, el.dataset.anchor);
+    });
+    el.addEventListener("keydown", function (e) {
+      if (e.target !== el) return;
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(el.dataset.open, el, el.dataset.anchor); }
+    });
+  });
+  $$("[data-nav]").forEach(function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); open(a.dataset.nav); });
+  });
+  $$("[data-goto]").forEach(function (b) {
+    b.addEventListener("click", function () { open(b.dataset.goto); });
+  });
+  $("[data-home]").addEventListener("click", function (e) { e.preventDefault(); if (current) requestClose(); else scrollTo({ top: 0 }); });
+  backBtn.addEventListener("click", requestClose);
+  addEventListener("keydown", function (e) { if (e.key === "Escape" && current) requestClose(); });
+  addEventListener("resize", function () { if (current && !busy) place(targetRect()); });
+
+  /* ======================================================================
+     Exploded view on the PayFlow page: scrolling pulls the layers apart,
+     and the chapter you're reading lights up its layer.
+     ====================================================================== */
+  var exploded = (function () {
+    var box = $("#explode"), stack = $("#ex-stack"), cap = $("#ex-caption");
+    var plates = $$(".plate", stack), chapters = $$(".chapter", box);
+    var names = ["ledger", "kafka + outbox", "payment", "gateway", "incident agent"];
+    var mobile = window.matchMedia("(max-width: 640px)");
+    var e = 0, eT = 0, active = null, raf = 0;
+
+    function compute() {
+      var cr = scroller.getBoundingClientRect(), vh = scroller.clientHeight;
+      if (!vh || sheet.hidden) return false;        // not laid out yet
+      var top = box.getBoundingClientRect().top - cr.top;
+      eT = clamp((vh * 0.7 - top) / (vh * 0.8), 0, 1);
+      var zone = mobile.matches ? 250 + (vh - 250) / 2 : vh / 2, best = null, bd = Infinity;
+      chapters.forEach(function (c) {
+        var r = c.getBoundingClientRect(), mid = r.top - cr.top + r.height / 2, d = Math.abs(mid - zone);
+        if (d < bd) { bd = d; best = c; }
+      });
+      active = bd < vh * 0.42 ? best : null;
+      return true;
+    }
+    function render() {
+      e += (eT - e) * (reduced ? 1 : 0.14);
+      var gap = 10 + e * (mobile.matches ? 36 : 74);
+      var layer = active ? +active.dataset.layer : null;
+      stack.style.setProperty("--gap", gap.toFixed(1) + "px");
+      stack.style.setProperty("--pk", e > 0.35 ? "1" : "0");
+      stack.style.transform = "rotateX(" + (58 - e * 6).toFixed(1) + "deg) rotateZ(" + (-38 + e * 14).toFixed(1) + "deg)";
+      stack.classList.toggle("focus", layer !== null && layer >= 0);
+      plates.forEach(function (p, i) {
+        var on = layer === i;
+        p.classList.toggle("on", on);
+        p.style.transform = "translateZ(" + (i * gap + (on ? 26 : 0)).toFixed(1) + "px)";
+      });
+      chapters.forEach(function (c) { c.classList.toggle("on", c === active); });
+      cap.textContent = e < 0.06 ? "assembled · scroll to pull it apart"
+        : layer === null ? "five layers, one payment"
+        : layer < 0 ? "every layer, under load"
+        : "layer " + (layer === 4 ? 5 : 4 - layer) + " of 5 · " + names[layer];
+      if (Math.abs(eT - e) > 0.002) raf = requestAnimationFrame(render); else raf = 0;
+    }
+    function update() {
+      if (current !== "payflow") return;
+      if (!compute()) return;
+      if (!isFinite(e)) e = 0;
+      if (!raf) raf = requestAnimationFrame(render);
+    }
+    scroller.addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+    return { update: update };
+  })();
+
+  /* ---------- Open a page straight from the address, e.g. /#payflow ---------- */
+  var initial = location.hash.slice(1);
+  if (initial && $("#page-" + initial)) {
+    history.replaceState({ page: initial }, "", "#" + initial);
+    setTimeout(function () { open(initial, null, null, true); }, 300);
+  }
+
+  /* ---------- The character from the old game walks along the hero tile ---------- */
   var walker = $("#walker"), bubble = $("#bubble"), hero = $(".t-hero");
   var wx = 24, wdir = 1, wframe = 0, talking = 0, heroVisible = true, last = 0;
   function placeWalker() {
@@ -150,7 +373,7 @@
   }
   function walk(now) {
     var dt = Math.min(now - last, 50); last = now;
-    if (heroVisible && !reduced) {
+    if (heroVisible && !reduced && !paused) {
       if (talking > 0) { talking -= dt; if (talking <= 0) bubble.classList.remove("on"); }
       else {
         var maxX = hero.clientWidth - 72;
@@ -163,225 +386,17 @@
     }
     requestAnimationFrame(walk);
   }
-  function sayHi() {
+  function sayHi(e) {
+    if (e) e.stopPropagation();
     talking = 4500;
     var bw = bubble.offsetWidth || 260;
-    var left = Math.max(0, Math.min(wx - 40, hero.clientWidth - bw));
-    bubble.style.left = left + "px";
+    bubble.style.left = Math.max(0, Math.min(wx - 40, hero.clientWidth - bw)) + "px";
     bubble.classList.add("on");
     placeWalker();
   }
   walker.addEventListener("click", sayHi);
-  walker.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sayHi(); } });
+  walker.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sayHi(e); } });
   if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { heroVisible = en[0].isIntersecting; }).observe(hero);
   placeWalker();
   requestAnimationFrame(function (t) { last = t; walk(t); });
-
-  /* ======================================================================
-     Break my system: a small PayFlow simulation plus the Incident Agent.
-     Mirrors the real design: failures before capture are compensated,
-     an unknown capture outcome is never guessed (the saga parks), and the
-     agent proposes a retry under the same idempotency key for a human to approve.
-     ====================================================================== */
-  var NS = "http://www.w3.org/2000/svg";
-  var packets = $("#packets"), statusEl = $("#status");
-  var cOk = $("#c-ok"), cComp = $("#c-comp"), cPark = $("#c-park");
-  var chaosBtn = $("#chaos"), agentLog = $("#agent-log"), agentState = $("#agent-state"), agentActions = $("#agent-actions");
-  var stats = { ok: 0, comp: 0 }, parked = [], chaos = false, lane = Promise.resolve(), queued = 0;
-  var agent = { busy: false, retryList: [] };
-  var HOP = reduced ? 60 : 340;
-  // On phones the merchant box is hidden and the drawing is cropped so its labels stay readable.
-  var narrow = window.matchMedia("(max-width: 560px)");
-  function fitDiagram() { $("#diagram").setAttribute("viewBox", narrow.matches ? "110 34 398 202" : "0 0 512 250"); }
-  fitDiagram();
-  if (narrow.addEventListener) narrow.addEventListener("change", fitDiagram);
-
-  function hex() { return Math.random().toString(16).slice(2, 6); }
-  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
-  function setStatus(t) { statusEl.textContent = t; }
-  function render() { cOk.textContent = stats.ok; cComp.textContent = stats.comp; cPark.textContent = parked.length; }
-  function node(id, cls, ms) {
-    var n = $("#n-" + id);
-    n.classList.remove("hot", "ok", "bad", "warn");
-    if (cls) n.classList.add(cls);
-    if (ms) setTimeout(function () {
-      n.classList.remove(cls);
-      if (id === "r" && chaos) n.classList.add("bad");
-    }, ms);
-    else if (id === "r" && chaos && !cls) n.classList.add("bad");
-  }
-  function travel(pathId, back, cls) {
-    return new Promise(function (resolve) {
-      var p = $("#e-" + pathId), L = p.getTotalLength();
-      var c = document.createElementNS(NS, "circle");
-      c.setAttribute("r", 5); c.setAttribute("class", "pkt " + (cls || ""));
-      packets.appendChild(c);
-      var start = performance.now();
-      (function f(now) {
-        var t = Math.min((now - start) / HOP, 1), e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-        var pt = p.getPointAtLength((back ? 1 - e : e) * L);
-        c.setAttribute("cx", pt.x); c.setAttribute("cy", pt.y);
-        if (t < 1) requestAnimationFrame(f); else { c.remove(); resolve(); }
-      })(start);
-    });
-  }
-  function enqueue(job) {
-    queued++;
-    lane = lane.then(job).catch(function () {}).then(function () { queued--; });
-    return lane;
-  }
-
-  function payment() {
-    var id = "p_" + hex();
-    return enqueue(async function () {
-      var failAuth = chaos && Math.random() < 0.3;
-      var noAnswer = chaos && !failAuth && Math.random() < 0.55;
-      setStatus(id + ": authorizing ₹499" + (queued > 1 ? "  (" + (queued - 1) + " queued)" : ""));
-      if (!narrow.matches) { node("m", "hot", 400); await travel("mg"); }
-      node("g", "hot", 400); await travel("gp");
-      node("p", "hot", 600); await travel("pr");
-      if (failAuth) {
-        node("r", "bad", 900);
-        await travel("pr", true, "bad");
-        node("p", "warn", 900);
-        stats.comp++; render();
-        setStatus(id + ": processor said 503 before capture → saga compensated, authorization reversed by key. ₹0 lost.");
-        await sleep(250);
-        return;
-      }
-      node("r", "hot", 400); await travel("pr", true);
-      setStatus(id + ": authorized, capturing…");
-      await travel("pr");
-      if (noAnswer) {
-        node("r", "bad", 1200);
-        await sleep(reduced ? 50 : 450);
-        node("p", "warn");
-        parked.push(id); render();
-        setStatus(id + ": capture got no answer. Outcome unknown, so it is never guessed: saga parked (CAPTURE_UNKNOWN).");
-        if (!agent.busy) investigate();
-        return;
-      }
-      node("r", "ok", 500); await travel("pr", true, "ok");
-      await travel("pk", false, "ok"); node("k", "hot", 400);
-      await travel("kl", false, "ok"); node("l", "ok", 700);
-      stats.ok++; render();
-      if (!parked.length) node("p", null);
-      setStatus(id + ": captured and settled. Debits = credits.");
-    });
-  }
-
-  $("#pay").addEventListener("click", function () { payment(); });
-  $("#burst").addEventListener("click", function () { for (var i = 0; i < 5; i++) payment(); });
-  chaosBtn.addEventListener("click", function () {
-    chaos = !chaos;
-    chaosBtn.setAttribute("aria-pressed", String(chaos));
-    chaosBtn.textContent = chaos ? "Chaos: on" : "Chaos: off";
-    setStatus(chaos ? "Chaos on: the card processor now drops and refuses calls." : "Chaos off: the processor is answering again.");
-    $("#n-r").classList.toggle("bad", chaos);
-  });
-
-  /* ----- Incident agent (simulated replay of the real workflow) ----- */
-  function line(html, cls) {
-    var p = document.createElement("p");
-    if (cls) p.className = cls;
-    p.innerHTML = html;
-    agentLog.appendChild(p);
-    agentLog.scrollTop = agentLog.scrollHeight;
-    return p;
-  }
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function pill(text, cls) { agentState.textContent = text; agentState.className = "pill " + (cls || ""); }
-  async function toolCall(sig, result, cls) {
-    var l = line('<span class="tool">→ ' + sig + '</span>', "caret");
-    await sleep(reduced ? 80 : 650 + Math.random() * 400);
-    l.className = "";
-    line(result, cls || "res");
-  }
-  var T = function (ms) { return sleep(reduced ? 40 : ms); };
-
-  async function investigate() {
-    agent.busy = true;
-    agentActions.hidden = true;
-    agentLog.innerHTML = "";
-    $("#n-a").classList.add("live");
-    pill("firing", "firing");
-    line("<b>▲ SagaRequiresAttention</b> firing · payment-service", "err");
-    await T(500);
-    line("runbook SagaRequiresAttention.md · 4 possible causes", "dim");
-    await T(400);
-    await T(600);
-    var list = parked.slice(), n = list.length;
-    await toolCall("list_sagas_needing_attention()",
-      n + " parked · step capture · last error CAPTURE_UNKNOWN");
-    var calls = 9 + Math.floor(Math.random() * 8), lost = 3 + Math.floor(Math.random() * 4);
-    await toolCall("get_dependency_status(minutes=15)",
-      chaos ? "processor: " + lost + " of " + calls + " calls unanswered · circuit half_open"
-            : "processor: answering now · circuit closed");
-    await toolCall("get_recent_errors(workload=payment-service, minutes=15)",
-      "“Saga " + esc(list[0]) + " parked: CAPTURE_UNKNOWN, no answer within the timeout”", "q");
-    await T(500);
-    line("diagnosis <b>processor_no_answer</b> · confidence high");
-    line("evidence quoted from list_sagas_needing_attention, get_recent_errors", "dim");
-    await T(400);
-    line("proposal: retry every saga parked for no answer (" + n + " so far) once the processor answers. Each resumes under the same idempotency key, so no capture is made twice.");
-    agent.retryList = list;
-    await T(300);
-    waitForHuman();
-  }
-  function waitForHuman() {
-    pill("waiting for you", "waiting");
-    line("waiting for a human to approve…", "dim caret");
-    agentActions.hidden = false;
-    $("#approve").focus({ preventScroll: true });
-  }
-  function dropCaret() { $$(".caret", agentLog).forEach(function (c) { c.classList.remove("caret"); }); }
-
-  $("#approve").addEventListener("click", async function () {
-    agentActions.hidden = true; dropCaret();
-    line("✓ approved by you", "good");
-    pill("acting", "firing");
-    // Code, not the model, makes the retry list: every saga parked for "no answer" right now.
-    var list = parked.slice();
-    line("retry list: " + list.length + " saga" + (list.length === 1 ? "" : "s") + " (built by code, checked again one by one)", "dim");
-    var retried = 0, skipped = 0;
-    for (var i = 0; i < list.length; i++) {
-      var id = list[i];
-      await T(350);
-      if (chaos) {
-        skipped++;
-        line("re-check " + esc(id) + ": still parked · processor not answering → skipped", "err");
-        continue;
-      }
-      line("re-check " + esc(id) + ": still parked · processor answering → retry", "res");
-      await enqueue(async function () {
-        node("p", "hot", 500);
-        await travel("pr", false, "ok"); node("r", "ok", 500);
-        await travel("pr", true, "ok");
-        await travel("pk", false, "ok"); node("k", "hot", 300);
-        await travel("kl", false, "ok"); node("l", "ok", 600);
-      });
-      parked.splice(parked.indexOf(id), 1);
-      stats.ok++; retried++; render();
-      line(esc(id) + " captured · ledger balanced", "good");
-    }
-    if (skipped && !retried) {
-      line(retried + " retried, " + skipped + " skipped. Nothing was forced. Switch chaos off, then approve again.", "dim");
-      waitForHuman();
-      return;
-    }
-    if (!parked.length) node("p", null);
-    line("incident resolved · ₹0 lost", "good");
-    pill("resolved", "resolved");
-    $("#n-a").classList.remove("live");
-    agent.busy = false;
-    if (parked.length) { await T(1200); investigate(); }
-  });
-
-  $("#reject").addEventListener("click", async function () {
-    agentActions.hidden = true; dropCaret();
-    line("✗ rejected. Decision recorded; nothing was changed.", "err");
-    line(parked.length + " saga" + (parked.length === 1 ? "" : "s") + " stay parked and the alert keeps firing.", "dim");
-    await T(900);
-    waitForHuman();
-  });
 })();

@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="blueprint">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Shylesh V R · Backend engineer</title>
   <meta name="description" content="Shylesh V R, backend engineer in Chennai. Distributed payment systems in Java and Spring Boot, and the AI agents that keep them healthy." />
-  <meta name="theme-color" content="#F5F8FD" />
+  <meta name="theme-color" content="#0B2A5B" />
   <meta property="og:title" content="Shylesh V R · Backend engineer" />
   <meta property="og:description" content="Distributed payment systems, and the AI agents that keep them healthy. Come break my system." />
   <meta property="og:type" content="website" />
@@ -20,185 +20,339 @@
   </script>
 </head>
 <body>
+  <!--
+       ┌──────────────────────────────────────────────┐
+       │  Hello, fellow engineer.                     │
+       │  No framework here: hand-written HTML, CSS   │
+       │  and JS, hanging on a 20 px grid.            │
+       │  Say hi: shyleshvr13012004@gmail.com         │
+       └──────────────────────────────────────────────┘
+  -->
   <canvas id="glow" aria-hidden="true"></canvas>
   <div id="crosshair" aria-hidden="true"><i class="ch-h"></i><i class="ch-v"></i><span class="ch-xy"></span></div>
 
   <header class="top">
-    <a class="mark" href="#" aria-label="Shylesh V R, home">SVR</a>
+    <a class="mark" href="#" data-home aria-label="Shylesh V R, home">SVR</a>
     <nav>
-      <a href="#projects">Projects</a>
-      <a href="#playground">Playground</a>
-      <a href="#contact">Contact</a>
-      <button class="theme" id="theme" type="button" aria-label="Switch between drafting paper and blueprint">
-        <span class="theme-ico" aria-hidden="true"></span><span class="theme-txt">Blueprint</span>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#payflow" data-nav="payflow">Projects</a>
+      <a href="#play" data-nav="play">Playground</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+      <button class="theme" id="theme" type="button" aria-label="Switch between blueprint and drafting paper">
+        <span class="theme-ico" aria-hidden="true"></span><span class="theme-txt">Paper</span>
       </button>
     </nav>
   </header>
 
-  <main class="bento">
+  <!-- ============ The hanging bento ============ -->
+  <main class="space" id="space">
+    <p class="space-hint" aria-hidden="true">Tiles hang in space. Pick one.</p>
+    <div class="stage" id="stage">
 
-    <!-- Hero -->
-    <section class="tile hero t-hero" aria-labelledby="name">
-      <div class="walker" id="walker" role="button" tabindex="0" aria-label="A small character from my old game portfolio. Activate to say hello."></div>
-      <a class="bubble" id="bubble" href="game/">psst… my old site is a game. <b>play it →</b></a>
-      <div class="label"><span>sheet 01 / about</span><span class="clock" id="clock">Chennai</span></div>
-      <h1 id="name">Shylesh V R</h1>
-      <p class="lede">Backend engineer. I build distributed payment systems in Java and Spring Boot, and the AI agents that keep them healthy.</p>
-      <p class="sub">Open to backend and AI engineering roles.</p>
-      <div class="actions">
-        <a class="btn primary" href="resume/" target="_blank" rel="noopener">Resume ↗</a>
-        <a class="btn" href="mailto:shyleshvr13012004@gmail.com">Email me</a>
-        <a class="btn ghost" href="#playground">Break my system ↓</a>
-      </div>
-    </section>
+      <article class="tile hang t-hero" data-open="about" data-depth="150" tabindex="0" role="button" aria-label="Open About me">
+        <i class="wire" aria-hidden="true"></i>
+        <div class="walker" id="walker" role="button" tabindex="0" aria-label="A small character from my old game portfolio. Activate to say hello."></div>
+        <a class="bubble" id="bubble" href="game/">psst… my old site is a game. <b>play it →</b></a>
+        <div class="label"><span>sheet 01 / about</span><span class="clock" id="clock">Chennai</span></div>
+        <h1>Shylesh V R</h1>
+        <p class="lede">Backend engineer. I build distributed payment systems in Java and Spring Boot, and the AI agents that keep them healthy.</p>
+        <p class="sub">Open to backend and AI engineering roles.</p>
+        <div class="actions">
+          <a class="btn primary" href="resume/" target="_blank" rel="noopener">Resume ↗</a>
+          <a class="btn" href="mailto:shyleshvr13012004@gmail.com">Email me</a>
+          <span class="btn ghost open-hint">Open ⤢</span>
+        </div>
+      </article>
 
-    <!-- Stats -->
-    <div class="tile stat t-s1"><b class="num" data-to="9">9</b><span>Spring Boot microservices in PayFlow</span></div>
-    <div class="tile stat t-s2"><b class="num" data-to="200" data-suffix="/s">200/s</b><span>payments, load tested against SLOs</span></div>
-    <div class="tile stat t-s3"><b class="num" data-to="463">463</b><span>automated tests, Testcontainers</span></div>
-    <div class="tile stat t-s4"><b class="num" data-to="16">16</b><span>alerts my agent investigates end to end</span></div>
+      <article class="tile hang stat t-s1" data-open="payflow" data-depth="60" tabindex="0" role="button" aria-label="9 microservices. Open PayFlow">
+        <i class="wire" aria-hidden="true"></i><b class="num" data-to="9">9</b><span>Spring Boot microservices in PayFlow</span>
+      </article>
+      <article class="tile hang stat t-s2" data-open="payflow" data-anchor="ch-load" data-depth="110" tabindex="0" role="button" aria-label="200 payments per second. Open PayFlow load testing">
+        <i class="wire" aria-hidden="true"></i><b class="num" data-to="200" data-suffix="/s">200/s</b><span>payments, load tested against SLOs</span>
+      </article>
+      <article class="tile hang stat t-s3" data-open="payflow" data-depth="30" tabindex="0" role="button" aria-label="463 automated tests. Open PayFlow">
+        <i class="wire" aria-hidden="true"></i><b class="num" data-to="463">463</b><span>automated tests, Testcontainers</span>
+      </article>
+      <article class="tile hang stat t-s4" data-open="agent" data-depth="90" tabindex="0" role="button" aria-label="16 alerts. Open the Incident Agent">
+        <i class="wire" aria-hidden="true"></i><b class="num" data-to="16">16</b><span>alerts my agent investigates end to end</span>
+      </article>
 
-    <!-- Playground -->
-    <section class="tile play t-play" id="playground" aria-labelledby="play-title">
-      <div class="label"><span>sheet 02 / playground</span><span>simulated in your browser</span></div>
-      <div class="play-grid">
-        <div class="play-sys">
-          <h2 id="play-title">Break my system</h2>
-          <p class="hint">Send payments through PayFlow, then switch on chaos. Payments may fail, but no money gets lost.</p>
-          <svg class="diagram" id="diagram" viewBox="0 0 512 250" role="img" aria-label="PayFlow: merchant, gateway, payment service, card processor, Kafka, ledger, and the incident agent watching.">
-            <path class="edge" id="e-mg" d="M92 130 H116" />
-            <path class="edge" id="e-gp" d="M212 130 H236" />
-            <path class="edge" id="e-pr" d="M340 122 H364 V56 H392" />
-            <path class="edge" id="e-pk" d="M288 146 V198" />
-            <path class="edge" id="e-kl" d="M340 214 H392" />
-            <path class="edge watch" id="e-ap" d="M392 130 H340" />
-            <g class="node" id="n-m"><rect x="8" y="114" width="84" height="32" rx="5" /><text x="50" y="134">merchant</text></g>
-            <g class="node" id="n-g"><rect x="116" y="114" width="96" height="32" rx="5" /><text x="164" y="134">gateway</text></g>
-            <g class="node" id="n-p"><rect x="236" y="114" width="104" height="32" rx="5" /><text x="288" y="134">payment</text></g>
-            <g class="node" id="n-r"><rect x="392" y="40" width="112" height="32" rx="5" /><text x="448" y="60">processor</text></g>
-            <g class="node" id="n-k"><rect x="236" y="198" width="104" height="32" rx="5" /><text x="288" y="218">kafka</text></g>
-            <g class="node" id="n-l"><rect x="392" y="198" width="112" height="32" rx="5" /><text x="448" y="218">ledger</text></g>
-            <g class="node agent" id="n-a"><rect x="392" y="114" width="112" height="32" rx="5" /><text x="448" y="134">incident agent</text></g>
-            <g id="packets"></g>
+      <article class="tile hang t-play" data-open="play" data-depth="130" tabindex="0" role="button" aria-label="Open the Break my system playground">
+        <i class="wire" aria-hidden="true"></i>
+        <div class="label"><span>sheet 02 / playground</span><span>simulated in your browser</span></div>
+        <div class="play-teaser">
+          <div>
+            <h2>Break my system</h2>
+            <p>Send payments through PayFlow, switch on chaos, and watch the incident agent find the cause. No money gets lost.</p>
+            <span class="btn primary open-hint">Open the playground ⤢</span>
+          </div>
+          <svg class="mini-diagram" viewBox="0 0 300 120" aria-hidden="true">
+            <path class="edge" d="M60 60 H110 M170 60 H210 M140 74 V90 M210 103 H170" />
+            <path class="edge flow" d="M60 60 H110 M170 60 H210" />
+            <rect x="4" y="46" width="56" height="28" rx="5" /><text x="32" y="64">gateway</text>
+            <rect x="110" y="46" width="60" height="28" rx="5" /><text x="140" y="64">payment</text>
+            <rect x="210" y="46" width="86" height="28" rx="5" class="hot" /><text x="253" y="64">processor</text>
+            <rect x="110" y="90" width="60" height="26" rx="5" /><text x="140" y="107">kafka</text>
+            <rect x="210" y="90" width="86" height="26" rx="5" /><text x="253" y="107">ledger</text>
           </svg>
-          <div class="controls">
-            <button class="btn primary" id="pay" type="button">Pay ₹499</button>
-            <button class="btn" id="burst" type="button">Send 5</button>
-            <button class="btn chaos" id="chaos" type="button" aria-pressed="false">Chaos: off</button>
-          </div>
-          <p class="status" id="status" aria-live="polite">Ready. Every hop is idempotent.</p>
-          <dl class="ledger">
-            <div><dt>succeeded</dt><dd id="c-ok">0</dd></div>
-            <div><dt>compensated</dt><dd id="c-comp">0</dd></div>
-            <div><dt>parked</dt><dd id="c-park">0</dd></div>
-            <div><dt>money lost</dt><dd class="safe">₹0</dd></div>
-          </dl>
         </div>
+      </article>
 
-        <div class="play-agent">
-          <div class="term">
-            <div class="term-bar"><span>payflow-incident-agent</span><span class="pill" id="agent-state">idle</span></div>
-            <div class="term-body" id="agent-log" aria-live="polite">
-              <p class="dim">Waiting for an alert from Alertmanager.</p>
-              <p class="dim">Switch on chaos and send a few payments. If a capture gets no answer, the saga parks and <b>SagaRequiresAttention</b> fires.</p>
-            </div>
-            <div class="term-actions" id="agent-actions" hidden>
-              <button class="btn primary" id="approve" type="button">Approve retry</button>
-              <button class="btn" id="reject" type="button">Reject</button>
-            </div>
-          </div>
-          <p class="fine">A replay of how the real agent works: read-only MCP tools, a runbook per alert, and a human approving every action. The real one runs gpt-oss-20b on my own GPU.</p>
+      <article class="tile hang project t-payflow" data-open="payflow" data-depth="100" tabindex="0" role="button" aria-label="Open PayFlow">
+        <i class="wire" aria-hidden="true"></i>
+        <div class="label"><span>01 / flagship</span><span>Jul–Oct 2026</span></div>
+        <h2>PayFlow</h2>
+        <p>A card-payments backend built as nine Spring Boot microservices on Kubernetes: sagas with compensation, a double-entry ledger, and nightly three-way reconciliation.</p>
+        <div class="chips"><span>Java</span><span>Spring Boot</span><span>Kafka</span><span>Postgres</span><span>Kubernetes</span></div>
+        <span class="more">See it come apart ⤢</span>
+      </article>
+
+      <article class="tile hang project t-agent" data-open="agent" data-depth="45" tabindex="0" role="button" aria-label="Open PayFlow Incident Agent">
+        <i class="wire" aria-hidden="true"></i>
+        <div class="label"><span>02 / ai · mcp</span><span>Oct 2026</span></div>
+        <h2>PayFlow Incident Agent</h2>
+        <p>An on-call agent for PayFlow. It investigates alerts through an MCP server, backs its diagnosis with quotes, and asks a person before it acts.</p>
+        <div class="chips"><span>Python</span><span>MCP</span><span>LangGraph</span><span>llama.cpp</span></div>
+        <span class="more">How it thinks ⤢</span>
+      </article>
+
+      <article class="tile hang project t-url" data-open="url" data-depth="75" tabindex="0" role="button" aria-label="Open Scalable URL shortener">
+        <i class="wire" aria-hidden="true"></i>
+        <div class="label"><span>03 / caching</span></div>
+        <h3>Scalable URL shortener</h3>
+        <p>Redis cache-aside redirects, and click counters that never make a redirect wait on a database.</p>
+        <span class="more">Details ⤢</span>
+      </article>
+
+      <article class="tile hang t-stack" data-open="about" data-anchor="sec-toolbox" data-depth="25" tabindex="0" role="button" aria-label="Open toolbox">
+        <i class="wire" aria-hidden="true"></i>
+        <div class="label"><span>toolbox</span></div>
+        <div class="chips big"><span>Java</span><span>Spring Boot</span><span>Kafka</span><span>Postgres</span><span>Redis</span><span>Kubernetes</span><span>Python</span><span>MCP</span><span>LangGraph</span></div>
+      </article>
+
+      <article class="tile hang t-work" data-open="about" data-anchor="sec-work" data-depth="120" tabindex="0" role="button" aria-label="Open work experience">
+        <i class="wire" aria-hidden="true"></i>
+        <div class="label"><span>work</span><span>2025 – now</span></div>
+        <h3>Software engineer</h3>
+        <p class="org">A global bank · Chennai</p>
+      </article>
+
+      <article class="tile hang t-learn" data-open="about" data-anchor="sec-learning" data-depth="70" tabindex="0" role="button" aria-label="Open what I'm learning">
+        <i class="wire" aria-hidden="true"></i>
+        <div class="label"><span>now learning</span><span class="blink" aria-hidden="true">●</span></div>
+        <h3>Multi-agent RAG with LangGraph</h3>
+      </article>
+
+      <article class="tile hang contact t-contact" data-open="contact" data-depth="140" tabindex="0" role="button" aria-label="Open contact">
+        <i class="wire" aria-hidden="true"></i>
+        <div class="label"><span>sheet 03 / contact</span></div>
+        <h2>Let's build something that doesn't lose money.</h2>
+        <div class="links mini">
+          <a href="mailto:shyleshvr13012004@gmail.com">Email</a>
+          <a href="https://www.linkedin.com/in/shyleshvr" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://leetcode.com/u/ShyleshVR/" target="_blank" rel="noopener">LeetCode</a>
+          <a href="resume/" target="_blank" rel="noopener">Resume</a>
         </div>
-      </div>
-    </section>
-
-    <!-- Projects -->
-    <article class="tile project t-payflow" id="projects">
-      <div class="label"><span>01 / flagship</span><span>Jul–Oct 2026</span></div>
-      <h2>PayFlow</h2>
-      <p>A card-payments backend built as nine Spring Boot microservices on Kubernetes. Payments, refunds and payouts run as orchestrated sagas with compensation, booked in a double-entry ledger, and reconciled three ways every night.</p>
-      <ul class="facts">
-        <li>Transactional outbox and idempotency keys on every hop</li>
-        <li>Load tested: 100 → 200 payments/s, p95 2.7 s → 0.53 s</li>
-        <li>Reconciles 2.75 million payments in 31 minutes on a 110 MB heap</li>
-      </ul>
-      <div class="chips"><span>Java</span><span>Spring Boot</span><span>Kafka</span><span>Postgres</span><span>Redis</span><span>Kubernetes</span><span>k6</span></div>
-      <a class="more" href="https://github.com/ShyleshVR/Payments-Engine" target="_blank" rel="noopener">View on GitHub ↗</a>
-    </article>
-
-    <article class="tile project t-agent">
-      <div class="label"><span>02 / ai · mcp</span><span>Oct 2026</span></div>
-      <h2>PayFlow Incident Agent</h2>
-      <p>An on-call agent for PayFlow. When an alert fires, it investigates the way an engineer would: checks services, logs, metrics and stuck payments through an MCP server, backs its diagnosis with quotes, and proposes the runbook's next step. A person approves before it acts.</p>
-      <ul class="facts">
-        <li>Runbooks for all 16 alerts, from circuit breakers to reconciliation</li>
-        <li>Graded by code on recorded incidents, including planted prompt injections</li>
-        <li>Runs locally on llama.cpp; nothing leaves the machine</li>
-      </ul>
-      <div class="chips"><span>Python</span><span>MCP</span><span>LangGraph</span><span>llama.cpp</span><span>Prometheus</span></div>
-      <a class="more" href="https://github.com/ShyleshVR/payflow-incident-agent" target="_blank" rel="noopener">View on GitHub ↗</a>
-    </article>
-
-    <article class="tile project t-url">
-      <div class="label"><span>03 / caching</span></div>
-      <h3>Scalable URL shortener</h3>
-      <p>Base62 short links with Redis cache-aside redirects. Clicks are counted with atomic Redis counters and flushed to MySQL every minute, so a redirect never waits on a database write.</p>
-      <div class="chips"><span>Spring Boot</span><span>Redis</span><span>MySQL</span></div>
-      <a class="more" href="https://github.com/ShyleshVR/scalable-url-shortener" target="_blank" rel="noopener">View on GitHub ↗</a>
-    </article>
-
-    <!-- Stack -->
-    <section class="tile t-stack" aria-labelledby="stack-title">
-      <div class="label"><span id="stack-title">toolbox</span></div>
-      <div class="stack">
-        <div><h4>Languages</h4><p>Java · Python · JavaScript · TypeScript · C · C++</p></div>
-        <div><h4>Backend</h4><p>Spring Boot · Spring Cloud · REST · Kafka · JPA</p></div>
-        <div><h4>Data</h4><p>Postgres · Oracle · MySQL · MongoDB · Redis</p></div>
-        <div><h4>Infra</h4><p>Kubernetes · Docker · AWS · Prometheus · Grafana</p></div>
-        <div><h4>AI</h4><p>MCP · LangGraph · llama.cpp · RAG</p></div>
-      </div>
-    </section>
-
-    <!-- Work -->
-    <section class="tile t-work" aria-labelledby="work-title">
-      <div class="label"><span>work</span><span>Aug 2025 – now</span></div>
-      <h3 id="work-title">Software engineer</h3>
-      <p class="org">A global bank · Chennai</p>
-      <p>Java Spring Boot microservices. I lead a team of five contractors on the microservices workstream.</p>
-    </section>
-
-    <!-- Learning -->
-    <section class="tile t-learn" aria-labelledby="learn-title">
-      <div class="label"><span>now learning</span><span class="blink" aria-hidden="true">●</span></div>
-      <h3 id="learn-title">Multi-agent RAG with LangGraph</h3>
-      <p>Also doing IITM Pravartak's Advanced Certificate in Applied AI and Deep Learning (2026–27).</p>
-    </section>
-
-    <!-- Education -->
-    <section class="tile t-edu" aria-labelledby="edu-title">
-      <div class="label"><span>education</span><span>2021 – 2025</span></div>
-      <h3 id="edu-title">B.Tech, Information Technology</h3>
-      <p>Anna University, MIT Campus, Chennai</p>
-    </section>
-
-    <!-- Contact -->
-    <section class="tile contact t-contact" id="contact" aria-labelledby="contact-title">
-      <div class="label"><span>sheet 03 / contact</span></div>
-      <h2 id="contact-title">Let's build something that doesn't lose money.</h2>
-      <div class="links">
-        <a href="mailto:shyleshvr13012004@gmail.com"><span>Email</span><small>shyleshvr13012004@gmail.com</small></a>
-        <a href="https://www.linkedin.com/in/shyleshvr" target="_blank" rel="noopener"><span>LinkedIn</span><small>in/shyleshvr</small></a>
-        <a href="https://leetcode.com/u/ShyleshVR/" target="_blank" rel="noopener"><span>LeetCode</span><small>u/ShyleshVR</small></a>
-        <a href="resume/" target="_blank" rel="noopener"><span>Resume</span><small>always the latest PDF</small></a>
-      </div>
-    </section>
+      </article>
+    </div>
   </main>
 
   <footer class="foot">
-    <span>© 2026 Shylesh V R · drawn on a 20 px grid</span>
+    <span>© 2026 Shylesh V R · hanging on a 20 px grid</span>
     <a href="game/">The old site is a game → /game</a>
   </footer>
 
+  <!-- ============ Pages: a tile zooms into one of these ============ -->
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="crumb" hidden>
+    <div class="sheet-bar">
+      <button class="btn primary back" id="back" type="button">← Back<span class="long"> to the tiles</span></button>
+      <span class="crumb" id="crumb"></span>
+    </div>
+    <div class="sheet-scroll" id="sheet-scroll">
+
+      <!-- About -->
+      <section class="page" id="page-about" data-crumb="sheet 01 / about" hidden aria-labelledby="about-h">
+        <h2 class="page-h" id="about-h">Shylesh V R</h2>
+        <p class="page-lede">Backend engineer in Chennai. I build distributed payment systems in Java and Spring Boot, and lately the AI agents that keep them healthy. I like systems that stay correct when things break, and I like proving it with tests and load.</p>
+        <div class="actions"><a class="btn primary" href="resume/" target="_blank" rel="noopener">Resume ↗</a><a class="btn" href="mailto:shyleshvr13012004@gmail.com">Email me</a></div>
+        <div class="grid-2">
+          <div class="card" id="sec-work"><div class="label"><span>work</span><span>Aug 2025 – now</span></div><h3>Software engineer</h3><p class="org">A global bank · Chennai</p><p>Java Spring Boot microservices. I lead a team of five contractors on the microservices workstream.</p></div>
+          <div class="card" id="sec-learning"><div class="label"><span>now learning</span><span class="blink" aria-hidden="true">●</span></div><h3>Multi-agent RAG with LangGraph</h3><p>Also doing IITM Pravartak's Advanced Certificate in Applied AI and Deep Learning (2026–27).</p></div>
+          <div class="card"><div class="label"><span>education</span><span>2021 – 2025</span></div><h3>B.Tech, Information Technology</h3><p>Anna University, MIT Campus, Chennai</p></div>
+          <div class="card"><div class="label"><span>open to</span></div><h3>Backend and AI engineering roles</h3><p>Distributed systems, payments, platform, and applied AI.</p></div>
+        </div>
+        <div class="card wide" id="sec-toolbox">
+          <div class="label"><span>toolbox</span></div>
+          <div class="stack">
+            <div><h4>Languages</h4><p>Java · Python · JavaScript · TypeScript · SQL · C · C++</p></div>
+            <div><h4>Backend</h4><p>Spring Boot · Spring Cloud Gateway · Spring Security · Kafka · JPA · Resilience4j</p></div>
+            <div><h4>Data</h4><p>Postgres · Oracle · MySQL · MongoDB · Redis · Flyway</p></div>
+            <div><h4>Infra</h4><p>Kubernetes · Docker · AWS · GitHub Actions · Prometheus · Grafana · OpenTelemetry</p></div>
+            <div><h4>AI</h4><p>MCP · LangGraph · llama.cpp · RAG · evaluation harnesses</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Playground -->
+      <section class="page" id="page-play" data-crumb="sheet 02 / playground" hidden aria-labelledby="play-title">
+        <h2 class="page-h" id="play-title">Break my system</h2>
+        <p class="page-lede">Send payments through PayFlow, then switch on chaos. Payments may fail, but no money gets lost. When a capture gets no answer, the incident agent takes over.</p>
+        <div class="play-grid">
+          <div class="play-sys">
+            <svg class="diagram" id="diagram" viewBox="0 0 512 250" role="img" aria-label="PayFlow: merchant, gateway, payment service, card processor, Kafka, ledger, and the incident agent watching.">
+              <path class="edge" id="e-mg" d="M92 130 H116" />
+              <path class="edge" id="e-gp" d="M212 130 H236" />
+              <path class="edge" id="e-pr" d="M340 122 H364 V56 H392" />
+              <path class="edge" id="e-pk" d="M288 146 V198" />
+              <path class="edge" id="e-kl" d="M340 214 H392" />
+              <path class="edge watch" id="e-ap" d="M392 130 H340" />
+              <g class="node" id="n-m"><rect x="8" y="114" width="84" height="32" rx="5" /><text x="50" y="134">merchant</text></g>
+              <g class="node" id="n-g"><rect x="116" y="114" width="96" height="32" rx="5" /><text x="164" y="134">gateway</text></g>
+              <g class="node" id="n-p"><rect x="236" y="114" width="104" height="32" rx="5" /><text x="288" y="134">payment</text></g>
+              <g class="node" id="n-r"><rect x="392" y="40" width="112" height="32" rx="5" /><text x="448" y="60">processor</text></g>
+              <g class="node" id="n-k"><rect x="236" y="198" width="104" height="32" rx="5" /><text x="288" y="218">kafka</text></g>
+              <g class="node" id="n-l"><rect x="392" y="198" width="112" height="32" rx="5" /><text x="448" y="218">ledger</text></g>
+              <g class="node agent" id="n-a"><rect x="392" y="114" width="112" height="32" rx="5" /><text x="448" y="134">incident agent</text></g>
+              <g id="packets"></g>
+            </svg>
+            <div class="controls">
+              <button class="btn primary" id="pay" type="button">Pay ₹499</button>
+              <button class="btn" id="burst" type="button">Send 5</button>
+              <button class="btn chaos" id="chaos" type="button" aria-pressed="false">Chaos: off</button>
+            </div>
+            <p class="status" id="status" aria-live="polite">Ready. Every hop is idempotent.</p>
+            <dl class="ledger">
+              <div><dt>succeeded</dt><dd id="c-ok">0</dd></div>
+              <div><dt>compensated</dt><dd id="c-comp">0</dd></div>
+              <div><dt>parked</dt><dd id="c-park">0</dd></div>
+              <div><dt>money lost</dt><dd class="safe">₹0</dd></div>
+            </dl>
+          </div>
+          <div class="play-agent">
+            <div class="term">
+              <div class="term-bar"><span>payflow-incident-agent</span><span class="pill" id="agent-state">idle</span></div>
+              <div class="term-body" id="agent-log" aria-live="polite">
+                <p class="dim">Waiting for an alert from Alertmanager.</p>
+                <p class="dim">Switch on chaos and send a few payments. If a capture gets no answer, the saga parks and <b>SagaRequiresAttention</b> fires.</p>
+              </div>
+              <div class="term-actions" id="agent-actions" hidden>
+                <button class="btn primary" id="approve" type="button">Approve retry</button>
+                <button class="btn" id="reject" type="button">Reject</button>
+              </div>
+            </div>
+            <p class="fine">A replay of how the real agent works: read-only MCP tools, a runbook per alert, and a human approving every action. The real one runs gpt-oss-20b on my own GPU.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PayFlow with the exploded view -->
+      <section class="page" id="page-payflow" data-crumb="01 / flagship · payflow" hidden aria-labelledby="payflow-h">
+        <h2 class="page-h" id="payflow-h">PayFlow</h2>
+        <p class="page-lede">A card-payments backend built as nine Spring Boot microservices on Kubernetes. Merchants sign in with OAuth2, take payments that are authorized and captured against a card processor, issue refunds, get paid out, and receive signed webhooks. Scroll, and it comes apart.</p>
+        <div class="actions"><a class="btn primary" href="https://github.com/ShyleshVR/Payments-Engine" target="_blank" rel="noopener">View on GitHub ↗</a><button class="btn" type="button" data-goto="play">Break it in the playground</button></div>
+
+        <div class="explode" id="explode">
+          <div class="ex-sticky">
+            <div class="ex-scene" aria-hidden="true">
+              <div class="ex-stack" id="ex-stack">
+                <div class="plate" data-layer="0"><b>ledger</b><span>double-entry · reconciliation</span></div>
+                <div class="plate" data-layer="1"><b>kafka + outbox</b><span>commands · events · replies</span></div>
+                <div class="plate" data-layer="2"><b>payment</b><span>saga orchestrator</span></div>
+                <div class="plate" data-layer="3"><b>gateway</b><span>JWT · rate limit · request id</span></div>
+                <div class="plate agent" data-layer="4"><b>incident agent</b><span>watches every layer</span></div>
+                <i class="pk" style="--d:0s"></i><i class="pk" style="--d:.7s"></i><i class="pk" style="--d:1.4s"></i>
+              </div>
+            </div>
+            <p class="ex-caption" id="ex-caption">assembled · scroll to pull it apart</p>
+          </div>
+          <div class="ex-chapters">
+            <article class="chapter" data-layer="3">
+              <div class="label"><span>layer 1 / the front door</span></div>
+              <h3>Gateway</h3>
+              <p>Every request comes through Spring Cloud Gateway, which checks the merchant's JWT, rate-limits with Redis, and stamps a request id that follows the payment everywhere. Merchants get their tokens from an OAuth2 authorization server in merchant-service.</p>
+            </article>
+            <article class="chapter" data-layer="2">
+              <div class="label"><span>layer 2 / the brain</span></div>
+              <h3>Payment service and its sagas</h3>
+              <p>A payment, a refund and a payout each span several services and an outside processor, so each runs as an orchestrated saga. Failures before the capture are compensated. After it, steps are only retried. An unknown capture outcome is never guessed: the saga parks and an alert fires.</p>
+            </article>
+            <article class="chapter" data-layer="1">
+              <div class="label"><span>layer 3 / the nervous system</span></div>
+              <h3>Kafka and the transactional outbox</h3>
+              <p>Every message is written to an outbox in the same transaction as the change that caused it, then relayed to Kafka. Consumers deduplicate, so at-least-once delivery still gives exactly-once effects. Every hop carries an idempotency key.</p>
+            </article>
+            <article class="chapter" data-layer="0">
+              <div class="label"><span>layer 4 / the books</span></div>
+              <h3>Ledger and reconciliation</h3>
+              <p>Money moves only as balanced double-entry transactions. Every night, the processor's settlement report, the ledger and the payment statuses are reconciled against each other. After an out-of-memory crash, I redesigned it: a 2.75-million-payment day now reconciles in 31 minutes.</p>
+            </article>
+            <article class="chapter" data-layer="4">
+              <div class="label"><span>layer 5 / the watcher</span></div>
+              <h3>Observability and the incident agent</h3>
+              <p>16 Prometheus alerts, each tested with promtool, Grafana dashboards, and one distributed trace per payment through OpenTelemetry and Jaeger. On top sits my incident agent, which investigates those alerts.</p>
+              <button class="btn" type="button" data-goto="agent">Meet the agent ⤢</button>
+            </article>
+            <article class="chapter" id="ch-load" data-layer="-1">
+              <div class="label"><span>stress test / all layers</span></div>
+              <h3>From 100 to 200 payments a second</h3>
+              <p>k6 load tests against SLOs found nine bottlenecks: lock-free batch claims, outbox batching, a thread-per-request issue found with JFR, and query-plan and Kafka fixes. p95 payment completion went from 2.7 s to 0.53 s.</p>
+              <div class="bars" role="img" aria-label="p95 payment completion fell from 2.7 seconds to 0.53 seconds">
+                <div><span>before</span><i style="--w:100%"></i><b>2.7 s</b></div>
+                <div><span>after</span><i style="--w:19.6%"></i><b>0.53 s</b></div>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="chips"><span>Java 21</span><span>Spring Boot</span><span>Spring Cloud Gateway</span><span>Kafka</span><span>Postgres</span><span>Redis</span><span>Kubernetes</span><span>k6</span><span>Testcontainers</span><span>OpenTelemetry</span></div>
+      </section>
+
+      <!-- Incident agent -->
+      <section class="page" id="page-agent" data-crumb="02 / ai · mcp · incident agent" hidden aria-labelledby="agent-h">
+        <h2 class="page-h" id="agent-h">PayFlow Incident Agent</h2>
+        <p class="page-lede">An on-call engineer for PayFlow that never acts alone. When an alert fires, it investigates the way an engineer would, backs its diagnosis with quotes, and proposes the runbook's next step. A person approves before anything changes.</p>
+        <div class="actions"><a class="btn primary" href="https://github.com/ShyleshVR/payflow-incident-agent" target="_blank" rel="noopener">View on GitHub ↗</a><button class="btn" type="button" data-goto="play">Watch it work</button></div>
+        <ol class="steps">
+          <li><b>Alert fires</b><span>Alertmanager hands over one of 16 alerts, from an open circuit breaker to a reconciliation mismatch.</span></li>
+          <li><b>Runbook loads</b><span>Each alert has a runbook listing its possible causes and the actions allowed for each.</span></li>
+          <li><b>Read-only investigation</b><span>Through an MCP server it checks service health, logs, metrics and stuck sagas. It cannot change anything at this stage.</span></li>
+          <li><b>Diagnosis with evidence</b><span>It must quote the tool results it relies on. Code checks the quotes, so it can't invent evidence.</span></li>
+          <li><b>Proposal, then a human</b><span>Code builds the action list from the runbook. A person approves or rejects. Each action re-checks its target before it runs.</span></li>
+        </ol>
+        <div class="grid-2">
+          <div class="card"><div class="label"><span>built with</span></div><p>Python, LangGraph with human-in-the-loop checkpoints, an MCP tool server, and a self-hosted model on llama.cpp. Nothing leaves the machine.</p></div>
+          <div class="card"><div class="label"><span>tested like a system</span></div><p>Graded by code on recorded incidents, replayed deterministically, including planted prompt injections it has to ignore.</p></div>
+        </div>
+      </section>
+
+      <!-- URL shortener -->
+      <section class="page" id="page-url" data-crumb="03 / caching · url shortener" hidden aria-labelledby="url-h">
+        <h2 class="page-h" id="url-h">Scalable URL shortener</h2>
+        <p class="page-lede">Short links with fast redirects. The interesting part is keeping the database out of the hot path.</p>
+        <div class="actions"><a class="btn primary" href="https://github.com/ShyleshVR/scalable-url-shortener" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <ol class="steps">
+          <li><b>Base62 short codes</b><span>Unique, compact codes generated for every long URL.</span></li>
+          <li><b>Cache-aside redirects</b><span>Redirects read from Redis first and fall back to MySQL only on a miss.</span></li>
+          <li><b>Click counting without waiting</b><span>Clicks go into atomic Redis counters and are flushed to MySQL every minute, so a redirect never waits on a database write.</span></li>
+          <li><b>Stateless and scalable</b><span>Stateless REST APIs run as several instances behind Nginx, all in Docker.</span></li>
+        </ol>
+        <div class="chips"><span>Java</span><span>Spring Boot</span><span>Redis</span><span>MySQL</span><span>Docker</span><span>Nginx</span></div>
+      </section>
+
+      <!-- Contact -->
+      <section class="page" id="page-contact" data-crumb="sheet 03 / contact" hidden aria-labelledby="contact-h">
+        <h2 class="page-h big" id="contact-h">Let's build something that doesn't lose money.</h2>
+        <p class="page-lede">I'm open to backend and AI engineering roles. The fastest way to reach me is email.</p>
+        <div class="links">
+          <a href="mailto:shyleshvr13012004@gmail.com"><span>Email</span><small>shyleshvr13012004@gmail.com</small></a>
+          <a href="https://www.linkedin.com/in/shyleshvr" target="_blank" rel="noopener"><span>LinkedIn</span><small>in/shyleshvr</small></a>
+          <a href="https://leetcode.com/u/ShyleshVR/" target="_blank" rel="noopener"><span>LeetCode</span><small>u/ShyleshVR</small></a>
+          <a href="resume/" target="_blank" rel="noopener"><span>Resume</span><small>always the latest PDF</small></a>
+        </div>
+      </section>
+    </div>
+  </div>
+
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/sim.js" defer></script>
 </body>
 </html>

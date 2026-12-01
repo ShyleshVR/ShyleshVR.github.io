@@ -2,9 +2,11 @@
 
 My portfolio: https://shyleshvr.github.io/
 
-- `site/` is the portfolio itself: plain HTML, CSS and JavaScript, no build step. It uses a blueprint
-  bento layout, a grid that glows under the pointer, tiles that tilt, the character from my old site,
-  and a small "Break my system" simulation of PayFlow with the incident agent.
+- `site/` is the portfolio itself: plain HTML, CSS and JavaScript, no build step. Its tiles hang in
+  CSS 3D space and tilt toward the pointer; tapping one zooms it into a full page (`/#payflow`,
+  `/#play`, `/#about`, ... open a page directly). The PayFlow page has a scroll-driven exploded view
+  of the system, and the playground lets visitors break PayFlow and watch the incident agent fix it
+  (`assets/js/sim.js`).
 - `game/` is my old portfolio, a small game made with Vite and kaboom. It is served at `/game/`.
 - `.github/workflows/workflow.yml` deploys both to GitHub Pages on every push to `main`.
 
