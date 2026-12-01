@@ -297,7 +297,18 @@
   });
   $("[data-home]").addEventListener("click", function (e) { e.preventDefault(); if (current) requestClose(); else scrollTo({ top: 0 }); });
   backBtn.addEventListener("click", requestClose);
-  addEventListener("keydown", function (e) { if (e.key === "Escape" && current) requestClose(); });
+  addEventListener("keydown", function (e) {
+    if (!current) return;
+    if (e.key === "Escape") { requestClose(); return; }
+    // keyboard scrolling for the page, even when focus sits on the Back button
+    if (scroller.contains(document.activeElement) && document.activeElement !== scroller) return;
+    var h = scroller.clientHeight, by = { PageDown: h * 0.9, PageUp: -h * 0.9, ArrowDown: 60, ArrowUp: -60, " ": h * 0.9 }[e.key];
+    if (e.key === "Home") by = -scroller.scrollTop;
+    if (e.key === "End") by = scroller.scrollHeight;
+    if (by == null || (e.key === " " && document.activeElement.tagName === "BUTTON")) return;
+    e.preventDefault();
+    scroller.scrollBy({ top: by, behavior: reduced ? "auto" : "smooth" });
+  });
   addEventListener("resize", function () { if (current && !busy) place(targetRect()); });
 
   /* ======================================================================
